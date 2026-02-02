@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">{{ title }}</h2>
+
+<form method="post" class="card p-3">
+  {% for f in fields %}
+    <div class="mb-3">
+      <label class="form-label">{{ f.label }}</label>
+
+      {% if f.type == "textarea" %}
+        <textarea class="form-control" name="{{ f.name }}" rows="4" placeholder="{{ f.placeholder or '' }}"></textarea>
+
+      {% elif f.type == "select" %}
+        <select class="form-select" name="{{ f.name }}">
+          <option value="">-- Chọn --</option>
+          {% for val, label in f.options %}
+            <option value="{{ val }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+
+      {% else %}
+        <input class="form-control" type="{{ f.type }}" name="{{ f.name }}" placeholder="{{ f.placeholder or '' }}" />
+      {% endif %}
+    </div>
+  {% endfor %}
+
+  <button class="btn btn-dark" type="submit">Lưu</button>
+</form>
+{% endblock %}

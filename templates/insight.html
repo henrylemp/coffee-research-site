@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">{{ title }}</h2>
+<ul class="list-group">
+  {% for b in bullets %}
+    <li class="list-group-item">{{ b }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}
